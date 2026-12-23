@@ -1,15 +1,15 @@
 package org.firstinspires.ftc.teamcode.framework;
 
+import static org.firstinspires.ftc.teamcode.framework.RobotConfig.speedModes;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
 public abstract class FtcOpMode extends LinearOpMode {
     protected HardwareUtils hardwareUtils;
     protected GamepadConfig gamepadConfig;
-    protected HashMap<String, Double> speedModes;
 
     protected boolean useGamepad = true;
     protected boolean showTelemetry = true;
@@ -18,16 +18,6 @@ public abstract class FtcOpMode extends LinearOpMode {
     protected double driveY = 0;
     protected double driveX = 0;
     protected double driveRx = 0;
-
-    {
-        speedModes = new HashMap<>();
-        speedModes.put("Precision", 0.15);
-        speedModes.put("Slow", 0.35);
-        speedModes.put("Normal", 0.6);
-        speedModes.put("Fast", 0.8);
-        speedModes.put("Turbo", 1.0);
-    }
-
     protected void initHardware() {
         hardwareUtils = new HardwareUtils(hardwareMap, telemetry, this::opModeIsActive);
         gamepadConfig = new GamepadConfig();
@@ -53,7 +43,7 @@ public abstract class FtcOpMode extends LinearOpMode {
      * Set the drive Y (forward/backward) value and update the drivetrain.
      */
     protected void setDriveY(double y) {
-        this.driveY = -y;
+        this.driveY = y;
     }
 
     /**
@@ -75,7 +65,7 @@ public abstract class FtcOpMode extends LinearOpMode {
      */
     protected void updateDrive() {
         if (hardwareUtils != null) {
-            hardwareUtils.drive(driveY, driveX, driveRx);
+            hardwareUtils.drive(driveY, driveX, -driveRx);
         }
     }
 
@@ -94,28 +84,31 @@ public abstract class FtcOpMode extends LinearOpMode {
 
     @Override
     public final void runOpMode() {
-        telemetry.addLine("Initializing hardware...");
-        telemetry.update();
-        sleep(50);
-        initHardware();
-        telemetry.addLine("Performing custom initialization sequence...");
-        telemetry.update();
-        sleep(50);
-        customInit();
-        telemetry.addLine("Indicating start...");
-        telemetry.update();
-        sleep(50);
-        signalStart();
-        waitForStart();
-        if (isStopRequested()) return;
-        while (opModeIsActive()) {
-            run();
-            if (useGamepad) gamepadConfig.run();
-            updateDrive();
-            if (showTelemetry) updateTelemetry();
-            if (handleStopRequest()) break;
-        }
+        try {
+            telemetry.addLine("Initializing hardware...");
+            telemetry.update();
+            sleep(50);
+            initHardware();
+            telemetry.addLine("Performing custom initialization sequence...");
+            telemetry.update();
+            sleep(50);
+            customInit();
+            telemetry.addLine("Indicating start...");
+            telemetry.update();
+            sleep(50);
+            signalStart();
+            waitForStart();
+            if (isStopRequested()) return;
+            while (opModeIsActive()) {
+                run();
+                if (useGamepad) gamepadConfig.run();
+                updateDrive();
+                if (showTelemetry) updateTelemetry();
+                if (handleStopRequest()) break;
+            }
+        } catch (Throwable e) {
 
+        }
     }
 
     protected void signalStart() {
@@ -131,28 +124,32 @@ public abstract class FtcOpMode extends LinearOpMode {
         telemetry.addLine("=== DRIVER INFO ===");
         telemetry.addData("Drive Speed", "%.0f%%", hardwareUtils.getMoveSpeed() * 100);
         telemetry.addData("Drive Speed Mode", getSpeedMode());
-        telemetry.addData("Shooter Speed", "%.0f%%", hardwareUtils.getShooterSpeed() * 100);
+        telemetry.addData("Target Shooter Speed", "%.0f", hardwareUtils.shooterSys.getTargetShooterSpeed());
         telemetry.addLine("--- Motor Powers ---");
         telemetry.addData("FL", "%.2f", hardwareUtils.getFrontLeftSpeed());
         telemetry.addData("BL", "%.2f", hardwareUtils.getBackLeftSpeed());
         telemetry.addData("FR", "%.2f", hardwareUtils.getFrontRightSpeed());
         telemetry.addData("BR", "%.2f", hardwareUtils.getBackRightSpeed());
-        telemetry.addData("Indexer", "%.2f", hardwareUtils.getIndexerSpeed());
-        telemetry.addData("Left Shooter", "%.2f", hardwareUtils.getLeftShooterSpeed());
-        telemetry.addData("Right Shooter", "%.2f", hardwareUtils.getRightShooterSpeed());
-        telemetry.addData("Intake", "%.2f", hardwareUtils.getIntakeSpeed());
+        telemetry.addData("Intake", "%.2f", hardwareUtils.shooterSys.getIntakeSpeed());
+        telemetry.addData("Indexer", "%.2f", hardwareUtils.shooterSys.getIndexerSpeed());
+        telemetry.addData("Left Shooter", "%.2f", hardwareUtils.shooterSys.getLeftShooterSpeed());
+        telemetry.addData("Right Shooter", "%.2f", hardwareUtils.shooterSys.getRightShooterSpeed());
         telemetry.addLine("--- IMU ---");
         telemetry.addData("IMU Heading", hardwareUtils.getHeading());
         telemetry.addData("IMU Pitch", hardwareUtils.getPitch());
         telemetry.addData("IMU Roll", hardwareUtils.getRoll());
+        telemetry.addLine("--- SERVO ---");
+        telemetry.addData("Left servo", hardwareUtils.getLeftServoPosition());
+        telemetry.addData("Right servo", hardwareUtils.getRightServoPosition());
+        telemetry.addData("Intake servo", hardwareUtils.getIntakeServoPosition());
         telemetry.update();
     }
 
     protected void shutdown() {
         if (hardwareUtils != null) {
             hardwareUtils.stopDrivetrain();
-            hardwareUtils.stopShooter();
-            hardwareUtils.stopIndexer();
+            hardwareUtils.shooterSys.stopShooter();
+            hardwareUtils.shooterSys.stopIndexer();
         }
         telemetry.addData("Status", "OpMode Complete");
         telemetry.update();
@@ -172,5 +169,10 @@ public abstract class FtcOpMode extends LinearOpMode {
             return true;
         }
         return false;
+    }
+
+    protected static void toggle(boolean on, Runnable whenOn, Runnable whenOff) {
+        if (on) whenOn.run();
+        else whenOff.run();
     }
 }

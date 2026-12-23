@@ -1,62 +1,57 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.framework.FtcOpMode;
 import org.firstinspires.ftc.teamcode.framework.GamepadConfig.*;
+import org.firstinspires.ftc.teamcode.framework.RobotConfig;
 
 @TeleOp(name="Car Control", group="Current")
 public class CarControl extends FtcOpMode {
     // --- Shooter servo state (spec: D-pad Up/Down = servo direction) ---
     private static final double SERVO_STEP = 0.05;
     private static final double SERVO_MIN  = 0.0;
-    private static final double SERVO_MAX  = 1.0;
+    private static final double SERVO_MAX  = 0.25;
     private double shooterServoPosition = 0.5; // start centered
 
     @Override
     public void customInit() {
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
+
         if (!gamepadConfig.isEmpty()) return;
 
         // ================= GAMEPAD 1 — DRIVER =================
         gamepadConfig.on(gamepad1)
-                // 4. Joysticks — mecanum drive (movement + rotation)
-                .track(Axis.LEFT_STICK_Y,  this::setDriveY)
-                .track(Axis.LEFT_STICK_X,  this::setDriveX)
-                .track(Axis.RIGHT_STICK_X, this::setDriveRx)
+                .track(Axis.LEFT_STICK_Y,  this::setDriveX, Axis.EXPONENTIAL.andThen(Axis.REVERSED))
+                .track(Axis.LEFT_STICK_X,  this::setDriveY, Axis.EXPONENTIAL)
+                .track(Axis.RIGHT_STICK_X, this::setDriveRx, Axis.EXPONENTIAL.andThen(Axis.REVERSED))
 
-                // 8. Action buttons — drive speed modes (reuse existing modes)
-                .onClick(Button.A, () -> setSpeedMode("Precision")) // 25%  -> closest existing (0.15)
-                .onClick(Button.X, () -> setSpeedMode("Slow"))      // 50%  -> closest existing (0.35)
-                .onClick(Button.B, () -> setSpeedMode("Fast"))      // 75%  -> closest existing (0.8)
-                .onClick(Button.Y, () -> setSpeedMode("Turbo"))     // 100% -> existing (1.0)
+                .onClick(Button.A, () -> setSpeedMode("Slow"))
+                .onClick(Button.X, () -> setSpeedMode("Normal"))
+                .onClick(Button.B, () -> setSpeedMode("Fast"))
+                .onClick(Button.Y, hardwareUtils.shooterSys::unjam)
+                .onRelease(Button.Y, hardwareUtils.shooterSys::stopShooting)
 
-                // 9. START — IMU reset (spec: use START or OPTIONS, just one)
                 .onClick(Button.START, hardwareUtils::resetIMU)
+                .onClick(Button.OPTIONS, hardwareUtils::resetIMU)
 
-                // ===== Section B fixes wired to the gamepad =====
+                .onClick(Button.LEFT_BUMPER, () -> hardwareUtils.setIntakeServoPosition(0.25))
+                .onRelease(Button.LEFT_BUMPER, () -> hardwareUtils.setIntakeServoPosition(0))
 
-                // 1. L1 — unjam: intake + indexer + shooter reversed
-                .whenPressed(Button.LEFT_BUMPER,  hardwareUtils::unjam)
-                .whenReleased(Button.LEFT_BUMPER, hardwareUtils::stopShooting)
+                .onClick(Axis.LEFT_TRIGGER,  hardwareUtils.shooterSys::startIntakeSafe)
+                .onRelease(Axis.LEFT_TRIGGER, hardwareUtils.shooterSys::stopIntakeSafe)
 
-                // 1. L2 — intake on (held)
-                .whenPressed(Axis.LEFT_TRIGGER,  hardwareUtils::startIntake)
-                .whenReleased(Axis.LEFT_TRIGGER, hardwareUtils::stopIntake)
+                .onClick(Button.RIGHT_BUMPER,  hardwareUtils.shooterSys::startIndexer)
+                .onRelease(Button.RIGHT_BUMPER, hardwareUtils.shooterSys::stopIndexer)
 
-                // 2. R1 — indexer on (held)
-                .whenPressed(Button.RIGHT_BUMPER,  hardwareUtils::startIndexer)
-                .whenReleased(Button.RIGHT_BUMPER, hardwareUtils::stopIndexer)
+                .onClick(Axis.RIGHT_TRIGGER, hardwareUtils.shooterSys::toggleShooter)
 
-                // 2. R2 — shooter on (held)
-                .whenPressed(Axis.RIGHT_TRIGGER,  hardwareUtils::startShooter)
-                .whenReleased(Axis.RIGHT_TRIGGER, hardwareUtils::stopShooter)
-
-                // 3. D-pad L/R — shooter speed decrease / increase
-                .onClick(Button.DPAD_LEFT,  hardwareUtils::decreaseShooterSpeed)
-                .onClick(Button.DPAD_RIGHT, hardwareUtils::increaseShooterSpeed)
-
-                // 3. D-pad U/D — shooter servo direction
-                .onClick(Button.DPAD_UP,   this::servoUp)
+                .onClick(Button.DPAD_LEFT,  hardwareUtils.shooterSys::decreaseShooterSpeed)
+                .onClick(Button.DPAD_RIGHT, hardwareUtils.shooterSys::increaseShooterSpeed)
+                .onClick(Button.DPAD_UP, this::servoUp)
                 .onClick(Button.DPAD_DOWN, this::servoDown);
     }
 

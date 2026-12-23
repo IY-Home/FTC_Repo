@@ -27,16 +27,16 @@ public class CarControl_2gamepad extends FtcOpMode {
 
             // Gamepad 2: Shooter & Indexer
             gamepadConfig.on(gamepad2)
-                    .onClick(Button.RIGHT_BUMPER, hardwareUtils::startIndexer)
-                    .onRelease(Button.RIGHT_BUMPER, hardwareUtils::stopIndexer)
-                    .onClick(Button.LEFT_BUMPER, hardwareUtils::reverseIndexer)
-                    .onRelease(Button.LEFT_BUMPER, hardwareUtils::stopIndexer);
+                    .onClick(Button.RIGHT_BUMPER, hardwareUtils.shooterSys::startIndexer)
+                    .onRelease(Button.RIGHT_BUMPER, hardwareUtils.shooterSys::stopIndexer)
+                    .onClick(Button.LEFT_BUMPER, hardwareUtils.shooterSys::reverseIndexer)
+                    .onRelease(Button.LEFT_BUMPER, hardwareUtils.shooterSys::stopIndexer);
 
             gamepadConfig.on(gamepad2)
-                    .onClick(Axis.LEFT_TRIGGER, hardwareUtils::startShooter)
-                    .onRelease(Axis.LEFT_TRIGGER, hardwareUtils::stopShooter)
-                    .onClick(Axis.RIGHT_TRIGGER, hardwareUtils::reverseShooter)
-                    .onRelease(Axis.RIGHT_TRIGGER, hardwareUtils::stopShooter);
+                    .onClick(Axis.LEFT_TRIGGER, hardwareUtils.shooterSys::startShooter)
+                    .onRelease(Axis.LEFT_TRIGGER, hardwareUtils.shooterSys::stopShooter)
+                    .onClick(Axis.RIGHT_TRIGGER, hardwareUtils.shooterSys::reverseShooter)
+                    .onRelease(Axis.RIGHT_TRIGGER, hardwareUtils.shooterSys::stopShooter);
         }
     }
 }

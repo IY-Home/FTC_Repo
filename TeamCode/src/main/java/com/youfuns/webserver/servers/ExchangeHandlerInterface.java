@@ -27,6 +27,7 @@ public interface ExchangeHandlerInterface<InternalExchange> {
     void closeExchange(InternalExchange internalExchange);
 
     default void handleExchange(Exchange<InternalExchange> exchange, HeadsAndTails<InternalExchange> headsAndTails, ExchangeHandler<InternalExchange> handler, ExceptionHandler<InternalExchange> exceptionHandler) {
+        if (exchange == null) return;
         try {
             boolean headsPassed = true;
 

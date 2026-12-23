@@ -28,17 +28,17 @@ public class CarControl_1gamepad extends FtcOpMode {
 
             // Indexer
             gamepadConfig.on(gamepad1)
-                    .whenPressed(Button.RIGHT_BUMPER, hardwareUtils::startIndexer)
-                    .whenReleased(Button.RIGHT_BUMPER, hardwareUtils::stopIndexer)
-                    .whenPressed(Button.LEFT_BUMPER, hardwareUtils::reverseIndexer)
-                    .whenReleased(Button.LEFT_BUMPER, hardwareUtils::stopIndexer);
+                    .whenPressed(Button.RIGHT_BUMPER, hardwareUtils.shooterSys::startIndexer)
+                    .whenReleased(Button.RIGHT_BUMPER, hardwareUtils.shooterSys::stopIndexer)
+                    .whenPressed(Button.LEFT_BUMPER, hardwareUtils.shooterSys::reverseIndexer)
+                    .whenReleased(Button.LEFT_BUMPER, hardwareUtils.shooterSys::stopIndexer);
 
             // Shooter (triggers as buttons)
             gamepadConfig.on(gamepad1)
-                    .whenPressed(Axis.LEFT_TRIGGER, hardwareUtils::reverseShooter)
-                    .whenReleased(Axis.LEFT_TRIGGER, hardwareUtils::stopShooter)
-                    .whenPressed(Axis.RIGHT_TRIGGER, hardwareUtils::startShooter)
-                    .whenReleased(Axis.RIGHT_TRIGGER, hardwareUtils::stopShooter);
+                    .whenPressed(Axis.LEFT_TRIGGER, hardwareUtils.shooterSys::reverseShooter)
+                    .whenReleased(Axis.LEFT_TRIGGER, hardwareUtils.shooterSys::stopShooter)
+                    .whenPressed(Axis.RIGHT_TRIGGER, hardwareUtils.shooterSys::startShooter)
+                    .whenReleased(Axis.RIGHT_TRIGGER, hardwareUtils.shooterSys::stopShooter);
         }
     }
 }

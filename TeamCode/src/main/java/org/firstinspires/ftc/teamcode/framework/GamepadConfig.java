@@ -91,6 +91,41 @@ public class GamepadConfig implements Runnable {
 
         private static final float PRESS_THRESHOLD = 0.5f;
 
+        public static final Function<Float, Float> REVERSED = val -> -val;
+        public static final Function<Float, Float> EXPONENTIAL = val -> {
+            float sign = val < 0 ? -1 : 1;
+            return sign*(val*val);
+        };
+        public static Function<Float, Float> ADD(float amount) {
+            return val -> val + amount;
+        }
+        public static Function<Float, Float> MULTIPLY(float amount) {
+            return val -> val * amount;
+        }
+        public static Function<Float, Float> EXPONENTIAL(float exponent) {
+            return val -> (float) Math.pow(val, exponent);
+        }
+
+        public static Function<Float, Float> MIN(float amount) {
+            return val -> val > amount ? val : amount;
+        }
+
+        public static Function<Float, Float> MAX(float amount) {
+            return val -> val < amount ? val : amount;
+        }
+
+        public static Function<Float, Float> DEADZONE(float amount) {
+            return val -> Math.abs(val) > amount ? val : 0;
+        }
+
+        public static Function<Float, Float> MAP_ABS(float min, float max) {
+            return val -> Math.abs(val) * (max - min) + min;
+        }
+
+        public static Function<Float, Float> MAP_TOT(float min, float max) {
+            return val -> (val + 1) * (max - min) + min;
+        }
+
         Axis(Function<Gamepad, Float> value) {
             this.value = value;
             this.alreadyPressed = new ConcurrentHashMap<>();
@@ -149,6 +184,12 @@ public class GamepadConfig implements Runnable {
         }
         public KeyMap track(Axis a, Consumer<Float> r) {
             moveActions.put(a, r);
+            return this;
+        }
+        public KeyMap track(Axis a, Consumer<Float> r, Function<Float, Float> correction) {
+            moveActions.put(a, val -> {
+                r.accept(correction.apply(val));
+            });
             return this;
         }
         public KeyMap whenPressed(Pressable b, Runnable r) {

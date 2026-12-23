@@ -42,16 +42,16 @@ public class WebControlTeleop extends FtcOpMode {
                                 hardwareUtils.backRight.setPower(power);
                                 break;
                             case "id":
-                                hardwareUtils.indexer.setPower(power);
+                                hardwareUtils.shooterSys.indexer.setPower(power);
                                 break;
                             case "sl":
-                                hardwareUtils.leftShooter.setPower(power);
+                                hardwareUtils.shooterSys.leftShooter.setPower(power);
                                 break;
                             case "sr":
-                                hardwareUtils.rightShooter.setPower(power);
+                                hardwareUtils.shooterSys.rightShooter.setPower(power);
                                 break;
                             case "it":
-                                hardwareUtils.intake.setPower(power);
+                                hardwareUtils.shooterSys.intake.setPower(power);
                                 break;
                             default:
                                 throw new IllegalArgumentException("Invalid motor: " + motor);

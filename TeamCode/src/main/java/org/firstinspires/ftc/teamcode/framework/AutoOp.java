@@ -14,8 +14,8 @@ public abstract class AutoOp extends FtcOpMode {
     {
         // Autonomous OpModes don't use gamepads by default
         useGamepad = false;
-        // Telemetry is useful for debugging autonomous
-        showTelemetry = true;
+        // We use custom telemetry
+        showTelemetry = false;
     }
 
     @Override
@@ -79,15 +79,15 @@ public abstract class AutoOp extends FtcOpMode {
         telemetry.addLine("--- Hardware ---");
         telemetry.addData("Heading", "%.2f°", hardwareUtils.getHeading());
         telemetry.addData("Move Speed", "%.0f%%", hardwareUtils.getMoveSpeed() * 100);
-        telemetry.addData("Shooter Speed", "%.0f%%", hardwareUtils.getShooterSpeed() * 100);
+        telemetry.addData("Shooter Speed", "%.0f%%", hardwareUtils.shooterSys.getTargetShooterSpeed() * 100);
         telemetry.addLine("--- Motor Powers ---");
         telemetry.addData("FL", "%.2f", hardwareUtils.getFrontLeftSpeed());
         telemetry.addData("BL", "%.2f", hardwareUtils.getBackLeftSpeed());
         telemetry.addData("FR", "%.2f", hardwareUtils.getFrontRightSpeed());
         telemetry.addData("BR", "%.2f", hardwareUtils.getBackRightSpeed());
-        telemetry.addData("Indexer", "%.2f", hardwareUtils.getIndexerSpeed());
-        telemetry.addData("Left Shooter", "%.2f", hardwareUtils.getLeftShooterSpeed());
-        telemetry.addData("Right Shooter", "%.2f", hardwareUtils.getRightShooterSpeed());
+        telemetry.addData("Indexer", "%.2f", hardwareUtils.shooterSys.getIndexerSpeed());
+        telemetry.addData("Left Shooter", "%.2f", hardwareUtils.shooterSys.getLeftShooterSpeed());
+        telemetry.addData("Right Shooter", "%.2f", hardwareUtils.shooterSys.getRightShooterSpeed());
 
         telemetry.update();
     }

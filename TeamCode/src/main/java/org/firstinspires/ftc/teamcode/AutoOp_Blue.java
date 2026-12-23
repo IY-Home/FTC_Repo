@@ -18,7 +18,7 @@ public class AutoOp_Blue extends AutoOp {
     protected void runSequence() {
         switch (stepNumber) {
             case 0:
-                hardwareUtils.driveStraight(0.5, 13);
+                hardwareUtils.driveStraight(5, 13);
                 nextStep("Aligning");
                 break;
 
@@ -28,7 +28,7 @@ public class AutoOp_Blue extends AutoOp {
                 break;
 
             case 2:
-                hardwareUtils.shootBalls(3);
+                hardwareUtils.shooterSys.shootBalls(3);
                 nextStep("Strafing to park");
                 break;
 

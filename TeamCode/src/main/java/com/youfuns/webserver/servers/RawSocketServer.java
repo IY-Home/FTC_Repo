@@ -147,6 +147,9 @@ public class RawSocketServer implements WebServerInterface<RawSocketServer.Serve
                     return null;  // ← Signal to skip this request
                 }
 
+                if (requestLine == null) {
+                    return null;
+                }
                 String[] parts = requestLine.split(" ");
                 if (parts.length != 3) {
                     throw new IOException("Malformed request line: " + requestLine);

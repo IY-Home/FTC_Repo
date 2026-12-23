@@ -17,17 +17,17 @@ public class CarControl_2gamepad_adjspeed extends FtcOpMode {
                 .onClick(Button.X, () -> setSpeedMode("Fast"))
                 .onClick(Button.Y, () -> setSpeedMode("Turbo"))
                 .onClick(Button.OPTIONS, hardwareUtils::resetIMU)
-                .onClick(Button.LEFT_BUMPER, hardwareUtils::unjam)
-                .onRelease(Button.LEFT_BUMPER, hardwareUtils::stopShooting)
-                .onClick(Button.RIGHT_BUMPER, hardwareUtils::startIndexer)
-                .onRelease(Button.RIGHT_BUMPER, hardwareUtils::stopIndexer);
+                .onClick(Button.LEFT_BUMPER, hardwareUtils.shooterSys::unjam)
+                .onRelease(Button.LEFT_BUMPER, hardwareUtils.shooterSys::stopShooting)
+                .onClick(Button.RIGHT_BUMPER, hardwareUtils.shooterSys::startIndexer)
+                .onRelease(Button.RIGHT_BUMPER, hardwareUtils.shooterSys::stopIndexer);
 
         gamepadConfig.on(gamepad2)
-                .onClick(Axis.LEFT_TRIGGER, hardwareUtils::startShooter)
-                .onRelease(Axis.LEFT_TRIGGER, hardwareUtils::stopShooter)
-                .onClick(Axis.RIGHT_TRIGGER, hardwareUtils::reverseShooter)
-                .onRelease(Axis.RIGHT_TRIGGER, hardwareUtils::stopShooter)
-                .onClick(Button.RIGHT_BUMPER, hardwareUtils::increaseShooterSpeed)
-                .onClick(Button.LEFT_BUMPER, hardwareUtils::decreaseShooterSpeed);
+                .onClick(Axis.LEFT_TRIGGER, hardwareUtils.shooterSys::startShooter)
+                .onRelease(Axis.LEFT_TRIGGER, hardwareUtils.shooterSys::stopShooter)
+                .onClick(Axis.RIGHT_TRIGGER, hardwareUtils.shooterSys::reverseShooter)
+                .onRelease(Axis.RIGHT_TRIGGER, hardwareUtils.shooterSys::stopShooter)
+                .onClick(Button.RIGHT_BUMPER, hardwareUtils.shooterSys::increaseShooterSpeed)
+                .onClick(Button.LEFT_BUMPER, hardwareUtils.shooterSys::decreaseShooterSpeed);
     }
 }
