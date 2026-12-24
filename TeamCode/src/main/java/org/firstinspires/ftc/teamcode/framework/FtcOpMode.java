@@ -79,8 +79,8 @@ public abstract class FtcOpMode extends LinearOpMode {
         updateDrive();
     }
 
-    public void customInit() {};
-    public void run() {};
+    public void customInit() {}
+    public void run() {}
 
     @Override
     public final void runOpMode() {
@@ -107,7 +107,8 @@ public abstract class FtcOpMode extends LinearOpMode {
                 if (handleStopRequest()) break;
             }
         } catch (Throwable e) {
-
+            telemetry.addLine(e.getClass().getSimpleName() + ": " + e.getMessage());
+            sleep(2000);
         }
     }
 

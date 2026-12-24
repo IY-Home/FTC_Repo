@@ -245,6 +245,7 @@ public class HardwareUtils {
         x = -y;
         y = -oldX;
         rx = -rx;
+
         // Apply deadzone to prevent stick drift
         if (Math.abs(y) < 0.05) y = 0;
         if (Math.abs(x) < 0.05) x = 0;
@@ -258,8 +259,8 @@ public class HardwareUtils {
         } else {
             // Field-centric: transform based on robot heading
             double botHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
-            double cos = Math.cos(botHeading);
-            double sin = Math.sin(botHeading);
+            double cos = Math.cos(-botHeading);
+            double sin = Math.sin(-botHeading);
             rotY =  y * cos + x * sin;
             rotX = -y * sin + x * cos;
         }

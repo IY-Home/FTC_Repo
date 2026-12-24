@@ -54,7 +54,7 @@ public class RobotConfig {
         if (USE_IMU) {
             deviceMap.put(Device.IMU, "imu"); }
         imuParameters = new IMU.Parameters(new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
+                RevHubOrientationOnRobot.LogoFacingDirection.RIGHT,
                 RevHubOrientationOnRobot.UsbFacingDirection.UP));
         INITIAL_MOVE_SPEED = 0.5;
         INITIAL_SHOOTER_SPEED = 800;
@@ -64,13 +64,13 @@ public class RobotConfig {
         MAX_SHOOTER_SPEED = 2100;
         IDLE_SHOOTER_SPEED = 200;
         MOVE_ADJUST_AMOUNT = 0.05;
-        SHOOTER_ADJUST_AMOUNT = 100;
+        SHOOTER_ADJUST_AMOUNT = 25;
         INITIAL_INTAKE_SPEED = 0.8;
         INDEXER_SPEED = 1.0;
         MIN_SERVO_POS = 0.0;
-        MAX_SERVO_POS = 0.3;
+        MAX_SERVO_POS = 0.25;
         MIN_INTAKE_SERVO_POS = 0.0;
-        MAX_INTAKE_SERVO_POS = 0.205;
+        MAX_INTAKE_SERVO_POS = 0.25;
 
         P = 100;
         I = 3.5;

@@ -11,6 +11,7 @@ public class ShooterSystem implements Subsystem {
     public final DcMotorEx leftShooter, rightShooter;
     private final HardwareUtils.Config config;
     private boolean indexerOn, intakeOn, shooterOn;
+
     ShooterSystem(HardwareUtils.Config config) {
         this.config = config;
         this.indexer = config.createMotor(RobotConfig.Device.INDEXER);
@@ -39,6 +40,8 @@ public class ShooterSystem implements Subsystem {
     public void init() {
         leftShooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightShooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        indexer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Set Intake and Shooter motors
         leftShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -238,7 +241,11 @@ public class ShooterSystem implements Subsystem {
 
     public void setShooterSpeed(double speed) {
         config.setShooterSpeed(Math.min(MAX_SHOOTER_SPEED, Math.max(MIN_SHOOTER_SPEED, speed)));
-        config.debug("Setting shooter speed to " + speed + ", new speed " + config.getShooterSpeed());
+        if (shooterOn) {
+            leftShooter.setVelocity(speed);
+            rightShooter.setVelocity(speed);
+        }
+        //config.debug("Setting shooter speed to " + speed + ", new speed " + config.getShooterSpeed());
     }
 
     public double getTargetShooterSpeed() {

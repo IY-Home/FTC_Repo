@@ -97,6 +97,7 @@ public class Exchange<IExchange> implements AutoCloseable {
                 .collect(Collectors.joining(", ")), SimpleLogger.Level.DEBUG);
         logger.log(Exchange.class, "Query parameters: " + queryParams, SimpleLogger.Level.DEBUG);
         logger.log(Exchange.class, "Request body: " + (body != null && !body.isEmpty() ? body : "(empty)"), SimpleLogger.Level.DEBUG);
+        this.enableCors();
     }
 
     // Static helper method to get header case-insensitively

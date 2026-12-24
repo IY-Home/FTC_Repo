@@ -15,9 +15,8 @@ public class ShooterTest extends FtcOpMode {
     @Override
     public void customInit() {
         telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
-        WebServer<?, ?, ?> server = FtcWebServer.initServer(9371, telemetry);
-        sleep(1000);
-        server.on("/setPIDF", e -> {
+        FtcWebServer.initServer(9371, this);
+        FtcWebServer.server.on("/setPIDF", e -> {
             double p = e.getQueryParameterAsDouble("p", 5);
             double i = e.getQueryParameterAsDouble("i", 0.2);
             double d = e.getQueryParameterAsDouble("d", 0.8);

@@ -5,8 +5,8 @@ import com.youfuns.webserver.WebServer;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class FtcWebServer {
-    public static WebServer<?, ?, ?> initServer(int initialPort, Telemetry telemetry) {
-        WebServer<?, ?, ?> server = null;
+    public static WebServer<?, ?, ?> server;
+    public static int initServer(int initialPort, FtcOpMode opMode) {
         int port = initialPort;
         while (server == null) {
             try {
@@ -15,8 +15,9 @@ public class FtcWebServer {
                 port++;
             }
         }
-        telemetry.addLine("Port: " + port);
-        telemetry.update();
-        return server;
+        opMode.telemetry.addLine("Port: " + port);
+        opMode.telemetry.update();
+        opMode.sleep(500);
+        return port;
     }
 }
